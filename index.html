@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmerFx | زانیاری و شیکاری فۆڕێکس</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Vazirmatn for crisp Kurdish/Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    },
+                    colors: {
+                        amer: {
+                            bg: '#0B0B0D',
+                            card: '#121216',
+                            surface: '#1A1A20',
+                            border: '#27272E',
+                            orange: '#D97736',
+                            orangeHover: '#C86D3B',
+                            muted: '#A1A1AA'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0B0D;
+            color: #F4F4F5;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0B0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272E;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D97736;
+        }
+        .tab-active {
+            color: #D97736;
+            border-bottom: 2px solid #D97736;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amer-orange selection:text-white">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-amer-bg/90 backdrop-blur-md border-b border-amer-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#home" onclick="switchTab('home')" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amer-orange to-amer-orangeHover flex items-center justify-center text-white font-extrabold text-xl shadow-lg shadow-amer-orange/20">
+                        A
+                    </div>
+                    <span class="text-2xl font-extrabold tracking-tight text-white">
+                        Amer<span class="text-amer-orange">Fx</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation (4 Main Outlines) -->
+                <nav class="hidden md:flex items-center gap-2 lg:gap-6">
+                    <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-3 py-2 text-sm font-semibold text-white hover:text-amer-orange transition-colors tab-active">
+                        Home <span class="text-xs font-normal text-amer-muted mr-1">(سەرەتا)</span>
+                    </button>
+                    <button onclick="switchTab('news')" id="nav-news" class="nav-btn px-3 py-2 text-sm font-semibold text-amer-muted hover:text-amer-orange transition-colors">
+                        News <span class="text-xs font-normal text-amer-muted mr-1">(هەواڵەکان)</span>
+                    </button>
+                    <button onclick="switchTab('server')" id="nav-server" class="nav-btn px-3 py-2 text-sm font-semibold text-amer-muted hover:text-amer-orange transition-colors">
+                        Server <span class="text-xs font-normal text-amer-muted mr-1">(سێرڤەر)</span>
+                    </button>
+                    <button onclick="switchTab('contact')" id="nav-contact" class="nav-btn px-3 py-2 text-sm font-semibold text-amer-muted hover:text-amer-orange transition-colors">
+                        Contact <span class="text-xs font-normal text-amer-muted mr-1">(پەیوەندی)</span>
+                    </button>
+                </nav>
+
+                <!-- Admin / Edit Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openSettingsModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amer-surface border border-amer-border hover:border-amer-orange text-xs sm:text-sm font-medium text-white transition-all shadow-sm">
+                        <i class="fa-solid fa-sliders text-amer-orange"></i>
+                        <span class="hidden sm:inline">دەستکاری و زیادکردن</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl bg-amer-surface border border-amer-border text-white">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-amer-border bg-amer-card px-4 py-3 space-y-1">
+            <button onclick="switchTab('home'); toggleMobileMenu()" class="mobile-nav-btn w-full text-right px-4 py-2.5 rounded-lg text-sm font-medium text-white bg-amer-surface">Home (سەرەتا)</button>
+            <button onclick="switchTab('news'); toggleMobileMenu()" class="mobile-nav-btn w-full text-right px-4 py-2.5 rounded-lg text-sm font-medium text-amer-muted hover:bg-amer-surface">News (هەواڵەکان)</button>
+            <button onclick="switchTab('server'); toggleMobileMenu()" class="mobile-nav-btn w-full text-right px-4 py-2.5 rounded-lg text-sm font-medium text-amer-muted hover:bg-amer-surface">Server (سێرڤەر)</button>
+            <button onclick="switchTab('contact'); toggleMobileMenu()" class="mobile-nav-btn w-full text-right px-4 py-2.5 rounded-lg text-sm font-medium text-amer-muted hover:bg-amer-surface">Contact (پەیوەندی)</button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <!-- 1. HOME SECTION -->
+        <section id="section-home" class="tab-section space-y-12">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-amer-card border border-amer-border p-8 md:p-14 text-center md:text-right">
+                <div class="absolute -top-24 -left-24 w-72 h-72 bg-amer-orange/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amer-surface border border-amer-border text-xs font-medium text-amer-orange mb-6">
+                        <span class="w-2 h-2 rounded-full bg-amer-orange animate-pulse"></span>
+                        پلاتفۆرمی تایبەت بە زانیاری فۆڕێکس
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
+                        Amer<span class="text-amer-orange">Fx</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-amer-muted leading-relaxed mb-8">
+                        زانیاری و شیکاری ڕۆژانە،بەڕێوەبردنی مەترسی، ستراتیژی بازرگانی و بەدواداچونی هەواڵە ئابوریەکان ڕێکخستن و بەڕێوبردنی سەرمایە و شێوازی داخڵ بون لە هەواڵە گرنگەکان
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-4">
+                        <button onclick="switchTab('news')" class="px-6 py-3 rounded-xl bg-amer-orange hover:bg-amer-orangeHover text-white font-semibold transition-all shadow-lg shadow-amer-orange/20 flex items-center gap-2">
+                            <i class="fa-regular fa-calendar-days"></i>
+                            بینینی ڕۆژژمێری هەواڵەکان
+                        </button>
+                        <button onclick="switchTab('server')" class="px-6 py-3 rounded-xl bg-amer-surface hover:bg-amer-border border border-amer-border text-white font-semibold transition-all flex items-center gap-2">
+                            <i class="fa-brands fa-discord text-amer-orange"></i>
+                            چوونە ناو سێرڤەری دیسکۆرد
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media Links Section -->
+            <div>
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">تۆڕە کۆمەڵایەتییەکانمان</h2>
+                        <p class="text-sm text-amer-muted mt-1">لەم سۆشیاڵ میدیایانە لەگەڵمان بە بۆ بینینی نوێترین بابەت و شیکارییەکان</p>
+                    </div>
+                    <button onclick="openSettingsModal()" class="text-xs text-amer-orange hover:underline flex items-center gap-1">
+                        <i class="fa-solid fa-pen"></i> گۆڕینی لینکەکان
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="social-cards-grid">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Custom Notes / Announcements Section (User can add anything anytime) -->
+            <div class="pt-4">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">زانیاری و پۆستە نوێیەکان</h2>
+                        <p class="text-sm text-amer-muted mt-1">هەر کاتێک بتەوێت دەتوانیت وتار، تێبینی یان زانیاری نوێ بۆ ئێرە زیاد بکەیت</p>
+                    </div>
+                    <button onclick="openAddPostModal()" class="px-4 py-2 rounded-xl bg-amer-surface hover:bg-amer-orange border border-amer-border hover:border-amer-orange text-white text-sm font-medium transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> زیادکردنی زانیاری نوێ
+                    </button>
+                </div>
+
+                <div id="custom-posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. NEWS SECTION (ForexFactory Style Calendar) -->
+        <section id="section-news" class="tab-section hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 bg-amer-card border border-amer-border p-6 rounded-2xl">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white flex items-center gap-3">
+                        <i class="fa-solid fa-chart-line text-amer-orange"></i>
+                        ڕۆژژمێری هەواڵەکانی فۆڕێکس
+                    </h2>
+                    <p class="text-sm text-amer-muted mt-2">بەدواداچوونی هەواڵە ئابوورییە گرنگەکان هاوشێوەی ForexFactory بە کاتی ناوخۆیی</p>
+                </div>
+                <button onclick="openAddNewsModal()" class="px-4 py-2.5 rounded-xl bg-amer-orange hover:bg-amer-orangeHover text-white text-sm font-semibold transition-all flex items-center justify-center gap-2 shadow-lg shadow-amer-orange/15">
+                    <i class="fa-solid fa-plus"></i> زیادکردنی هەواڵی نوێ
+                </button>
+            </div>
+
+            <!-- Filters -->
+            <div class="bg-amer-card border border-amer-border p-4 rounded-2xl flex flex-col lg:flex-row gap-4 justify-between items-start lg:items-center">
+                <!-- Impact Filter -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs text-amer-muted font-medium ml-1">کاریگەری:</span>
+                    <button onclick="filterNews('impact', 'all')" class="impact-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-amer-orange text-white" data-val="all">هەموو</button>
+                    <button onclick="filterNews('impact', 'high')" class="impact-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-amer-surface text-amer-muted hover:text-white border border-amer-border" data-val="high">
+                        <span class="inline-block w-2 h-2 rounded-full bg-red-500 ml-1"></span>بەرز (High)
+                    </button>
+                    <button onclick="filterNews('impact', 'medium')" class="impact-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-amer-surface text-amer-muted hover:text-white border border-amer-border" data-val="medium">
+                        <span class="inline-block w-2 h-2 rounded-full bg-amer-orange ml-1"></span>مامناوەند (Medium)
+                    </button>
+                    <button onclick="filterNews('impact', 'low')" class="impact-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-amer-surface text-amer-muted hover:text-white border border-amer-border" data-val="low">
+                        <span class="inline-block w-2 h-2 rounded-full bg-yellow-400 ml-1"></span>نزم (Low)
+                    </button>
+                </div>
+
+                <!-- Currency Filter -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs text-amer-muted font-medium ml-1">دراو:</span>
+                    <select id="currency-filter" onchange="filterNews('currency', this.value)" class="bg-amer-surface border border-amer-border text-white text-xs rounded-lg px-3 py-1.5 focus:outline-none focus:border-amer-orange">
+                        <option value="all">هەموو دراوەکان</option>
+                        <option value="USD">USD</option>
+                        <option value="EUR">EUR</option>
+                        <option value="GBP">GBP</option>
+                        <option value="XAU">XAU/USD</option>
+                        <option value="JPY">JPY</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Calendar Table -->
+            <div class="bg-amer-card border border-amer-border rounded-2xl overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-amer-surface border-b border-amer-border text-xs uppercase text-amer-muted">
+                                <th class="py-4 px-4 font-semibold">بەروار و کات</th>
+                                <th class="py-4 px-4 font-semibold">دراو</th>
+                                <th class="py-4 px-4 font-semibold text-center">کاریگەری</th>
+                                <th class="py-4 px-4 font-semibold">ڕووداو / هەواڵ</th>
+                                <th class="py-4 px-4 font-semibold text-center">ڕاستەقینە (Actual)</th>
+                                <th class="py-4 px-4 font-semibold text-center">پێشبینیکراو (Forecast)</th>
+                                <th class="py-4 px-4 font-semibold text-center">پێشووتر (Previous)</th>
+                                <th class="py-4 px-4 font-semibold text-center">کردار</th>
+                            </tr>
+                        </thead>
+                        <tbody id="news-table-body" class="divide-y divide-amer-border text-sm">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SERVER SECTION (Discord) -->
+        <section id="section-server" class="tab-section hidden">
+            <div class="max-w-4xl mx-auto bg-amer-card border border-amer-border rounded-3xl overflow-hidden shadow-2xl">
+                <div class="p-8 md:p-12 text-center relative">
+                    <div class="absolute inset-0 bg-gradient-to-b from-amer-orange/10 to-transparent pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="w-20 h-20 mx-auto rounded-2xl bg-[#5865F2]/20 border border-[#5865F2]/40 flex items-center justify-center mb-6">
+                            <i class="fa-brands fa-discord text-4xl text-[#5865F2]"></i>
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">سێرڤەری دیسکۆردی <span class="text-amer-orange">AmerFx</span></h2>
+                        <p class="text-amer-muted max-w-2xl mx-auto mb-8 leading-relaxed">
+                            بەشداربە لە کۆمەڵگای بازرگانانی AmerFx لە دیسکۆرد. لەوێ ڕۆژانە شیکارییەکان، گفتوگۆی زیندوو لەسەر بازاڕ و ئاگادارکردنەوەی هەواڵە گرنگەکان بەردەستن.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10 text-right">
+                            <div class="bg-amer-surface border border-amer-border p-5 rounded-2xl">
+                                <i class="fa-solid fa-chart-candlestick text-amer-orange text-xl mb-3"></i>
+                                <h3 class="font-bold text-white mb-1">شیکاری ڕۆژانە</h3>
+                                <p class="text-xs text-amer-muted">بڵاوکردنەوەی چارت و ئاڕاستەی جوڵەی دراوەکان و زێڕ.</p>
+                            </div>
+                            <div class="bg-amer-surface border border-amer-border p-5 rounded-2xl">
+                                <i class="fa-solid fa-users text-amer-orange text-xl mb-3"></i>
+                                <h3 class="font-bold text-white mb-1">گفتوگۆی بازرگانان</h3>
+                                <p class="text-xs text-amer-muted">گۆڕینەوەی بیرۆکە و ئەزموون لەگەڵ ترەیدەرانی تر.</p>
+                            </div>
+                            <div class="bg-amer-surface border border-amer-border p-5 rounded-2xl">
+                                <i class="fa-solid fa-bell text-amer-orange text-xl mb-3"></i>
+                                <h3 class="font-bold text-white mb-1">ئاگادارکردنەوەی هەواڵ</h3>
+                                <p class="text-xs text-amer-muted">ئاگادارکردنەوەی خێرا پێش بڵاوبوونەوەی هەواڵە کاریگەرەکان.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                            <a id="discord-join-link" href="https://discord.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-amer-orange hover:bg-amer-orangeHover text-white font-bold transition-all shadow-lg shadow-amer-orange/25 flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-discord text-lg"></i>
+                                پەیوەندیکردن بە سێرڤەرەوە
+                            </a>
+                            <button onclick="openSettingsModal()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-amer-surface hover:bg-amer-border border border-amer-border text-sm text-amer-muted hover:text-white transition-all">
+                                گۆڕینی لینکی دیسکۆرد
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CONTACT SECTION -->
+        <section id="section-contact" class="tab-section hidden">
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-6">
+                <!-- Contact Info Card -->
+                <div class="md:col-span-2 bg-amer-card border border-amer-border rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold text-amer-orange uppercase tracking-wider">Contact</span>
+                        <h2 class="text-3xl font-extrabold text-white mt-2 mb-4">پەیوەندی بکە</h2>
+                        <p class="text-sm text-amer-muted leading-relaxed mb-8">
+                            بۆ هەر پرسیارێک، پێشنیارێک یان هاوکارییەک، دەتوانیت لە ڕێگەی ئیمێڵی خوارەوە یان فۆرمەکەوە پەیوەندیمان پێوە بکەیت.
+                        </p>
+
+                        <div class="bg-amer-surface border border-amer-border rounded-2xl p-4 space-y-3">
+                            <p class="text-xs text-amer-muted">ئیمێڵی فەرمی:</p>
+                            <div class="flex items-center justify-between gap-2">
+                                <a id="mailto-contact-link" href="mailto:amerfx@example.com" class="text-sm font-semibold text-white hover:text-amer-orange break-all transition-colors">
+                                    <span id="display-contact-email">amerfx@example.com</span>
+                                </a>
+                                <button onclick="copyEmail()" class="p-2 rounded-lg bg-amer-card hover:bg-amer-orange text-amer-orange hover:text-white transition-colors shrink-0" title="کۆپیکردن">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="openSettingsModal()" class="mt-6 text-xs text-amer-orange hover:underline text-right flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen"></i> گۆڕینی ناونیشانی ئیمێڵ
+                    </button>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="md:col-span-3 bg-amer-card border border-amer-border rounded-3xl p-8">
+                    <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-medium text-amer-muted mb-1.5">ناوی تەواو</label>
+                            <input type="text" required placeholder="ناوەکەت بنووسە..." class="w-full bg-amer-surface border border-amer-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amer-orange transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-amer-muted mb-1.5">ئیمێڵەکەت</label>
+                            <input type="email" required placeholder="example@mail.com" class="w-full bg-amer-surface border border-amer-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amer-orange transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-amer-muted mb-1.5">پەیامەکەت</label>
+                            <textarea rows="4" required placeholder="پەیام یان پرسیارەکەت لێرە بنووسە..." class="w-full bg-amer-surface border border-amer-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amer-orange transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-amer-orange hover:bg-amer-orangeHover text-white font-bold transition-all shadow-lg shadow-amer-orange/20">
+                            ناردنی پەیام
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-amer-border bg-amer-card/50 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-amer-muted">
+            <p>© 2026 <span class="text-white font-bold">Amer<span class="text-amer-orange">Fx</span></span>. هەموو مافەکان پارێزراون.</p>
+            <p>ئەم وێبسایتە تەنها بۆ زانیاری و شیکاری فێرکارییە و ڕاوێژی دارایی نییە.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-5 z-50 hidden transform transition-all duration-300 bg-amer-surface border border-amer-orange text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm">
+        <i class="fa-solid fa-circle-check text-amer-orange"></i>
+        <span id="toast-message">سەرکەوتوو بوو</span>
+    </div>
+
+    <!-- MODAL: Settings (Edit Links & Email) -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-amer-card border border-amer-border rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-5 pb-3 border-b border-amer-border">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-amer-orange"></i> دەستکاری لینکەکان و زانیارییەکان
+                </h3>
+                <button onclick="closeModal('settings-modal')" class="text-amer-muted hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form onsubmit="saveSettings(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-amer-muted mb-1">لینکی ئینستاگرام (Instagram)</label>
+                    <input type="url" id="set-instagram" class="w-full bg-amer-surface border border-amer-border rounded-xl px-3 py-2 text-sm text-white focus:border-amer-orange focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-amer-muted mb-1">لینکی تیکتۆک (TikTok)</label>
+                    <input type="url" id="set-tiktok" class="w-full bg-amer-surface border border-amer-border rounded-xl px-3 py-2 text-sm text-white focus:border-amer-orange focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-amer-muted mb-1">لینکی تێلێگرام (Telegram)</label>
+                    <input type="url" id="set-telegram" class="w-full bg-amer-surface border border-amer-border rounded-xl px-3 py-2 text-sm text-white focus:border-amer-orange focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-amer-muted mb-1">لینکی واتسئاپ (WhatsApp)</label>
+                    <input type="url" id="set-whatsapp" class="w-full bg-amer-surface border border-amer-border rounded-xl px-3 py-2 text-sm text-white focus:border-amer-orange focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-amer-muted mb-1">لینکی سێرڤەری دیسکۆرد (Discord)</label>
+                    <input type="url" id="set-discord" class="w-full bg-amer-surface border border-amer-border rounded-xl px-3 py-2 text-sm text-white focus:border-amer-orange focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-amer-muted mb-1">ئیمێڵی پەیوەندی (Contact Email)</label>
+                    <input type="email" id="set-email" class="w-full bg-amer-surface border border-amer-border rounded-xl px-3 py-2 text-sm text-white focus:border-amer-orange focus:outline-none">
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amer-orange hover:bg-amer-orangeHover text-white font-semibold text-sm">پاشەکەوتکردن</button>
+                    <button type="button" onclick="closeModal('settings-modal')" class="px-5 py-2.5 rounded-xl bg-amer-surface border border-amer-border text-amer-muted text-sm hover:text-white">داخستن</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Add Custom Post/Info -->
+    <div id="add-post-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-amer-card border border-amer-border rounded-2xl w-full max-w-md p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-5 pb-3 border-b border-amer-border">
+                <h3 class="text-lg font-bold text-white">زیادکردنی زانیاری یان پۆستی نوێ</h3>
+                <button onclick="closeModal('add-post-modal')" class="text-amer-muted hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form onsubmit="addCustomPost(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-amer-muted mb-1">ناونیشان</label>
+                    <input type="text" id="post-title" required placeholder="نموونە: شیکاری زێڕ بۆ ئەم هەفتەیە" class="w-full bg-amer-surface border border-amer-border rounded-xl px-3 py-2 text-sm text-white focus:border-amer-orange focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-amer-muted mb-1">ناوەڕۆک</label>
+                    <textarea id="post-content" rows="4" required placeholder="زانیارییەکانت لێرە بنووسە..." class="w-full bg-amer-surface border border-amer-border rounded-xl px-3 py-2 text-sm text-white focus:border-amer-orange focus:outline-none resize-none"></textarea>
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amer-orange hover:bg-amer-orangeHover text-white font-semibold text-sm">زیادکردن</button>
+                    <button type="button" onclick="closeModal('add-post-modal')" class="px-5 py-2.5 rounded-xl bg-amer-surface border border-amer-border text-amer-muted text-sm hover:text-white">پاشگەزبوونەوە</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Add News Event -->
+    <div id="add-news-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-amer-card border border-amer-border rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-5 pb-3 border-b border-amer-border">
+                <h3 class="text-lg font-bold text-white">زیادکردنی هەواڵی ئابووری نوێ</h3>
+                <button onclick="closeModal('add-news-modal')" class="text-amer-muted hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form onsubmit="addNewsEvent(event)" class="space-y-3">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-amer-muted mb-1">بەروار / کات</label>
+                        <input type="text" id="news-time" required placeholder="Dec 22 - 16:30" class="w-full bg-amer-surface border border-amer-border rounded-xl px-3 py-2 text-sm text-white focus:border-amer-orange focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-amer-muted mb-1">دراو</label>
+                        <select id="news-currency" class="w-full bg-amer-surface border border-amer-border rounded-xl px-3 py-2 text-sm text-white focus:border-amer-orange focus:outline-none">
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                            <option value="XAU">XAU</option>
+                            <option value="JPY">JPY</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-amer-muted mb-1">کاریگەری (Impact)</label>
+                    <select id="news-impact" class="w-full bg-amer-surface border border-amer-border rounded-xl px-3 py-2 text-sm text-white focus:border-amer-orange focus:outline-none">
+                        <option value="high">بەرز (High)</option>
+                        <option value="medium">مامناوەند (Medium)</option>
+                        <option value="low">نزم (Low)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-amer-muted mb-1">ناوی هەواڵ / ڕووداو</label>
+                    <input type="text" id="news-event" required placeholder="نموونە: CPI m/m" class="w-full bg-amer-surface border border-amer-border rounded-xl px-3 py-2 text-sm text-white focus:border-amer-orange focus:outline-none">
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-xs text-amer-muted mb-1">ڕاستەقینە</label>
+                        <input type="text" id="news-actual" placeholder="-" class="w-full bg-amer-surface border border-amer-border rounded-xl px-2 py-2 text-sm text-white focus:border-amer-orange focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-amer-muted mb-1">پێشبینیکراو</label>
+                        <input type="text" id="news-forecast" placeholder="0.3%" class="w-full bg-amer-surface border border-amer-border rounded-xl px-2 py-2 text-sm text-white focus:border-amer-orange focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-amer-muted mb-1">پێشووتر</label>
+                        <input type="text" id="news-previous" placeholder="0.2%" class="w-full bg-amer-surface border border-amer-border rounded-xl px-2 py-2 text-sm text-white focus:border-amer-orange focus:outline-none">
+                    </div>
+                </div>
+                <div class="flex gap-3 pt-3">
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amer-orange hover:bg-amer-orangeHover text-white font-semibold text-sm">زیادکردن</button>
+                    <button type="button" onclick="closeModal('add-news-modal')" class="px-5 py-2.5 rounded-xl bg-amer-surface border border-amer-border text-amer-muted text-sm hover:text-white">پاشگەزبوونەوە</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Default Data State
+        const defaultSettings = {
+            instagram: 'https://instagram.com/',
+            tiktok: 'https://tiktok.com/',
+            telegram: 'https://t.me/',
+            whatsapp: 'https://wa.me/',
+            discord: 'https://discord.com/',
+            email: 'amerfx@example.com'
+        };
+
+        const defaultNews = [
+            { id: 1, time: 'Dec 22 - 16:30', currency: 'USD', impact: 'high', event: 'CPI m/m (نرخی بەکاربەر)', actual: '-', forecast: '0.3%', previous: '0.2%' },
+            { id: 2, time: 'Dec 22 - 16:30', currency: 'USD', impact: 'high', event: 'Non-Farm Employment Change (NFP)', actual: '-', forecast: '185K', previous: '150K' },
+            { id: 3, time: 'Dec 23 - 16:30', currency: 'USD', impact: 'medium', event: 'PPI m/m (نرخی بەرهەمهێنەر)', actual: '0.2%', forecast: '0.2%', previous: '0.1%' },
+            { id: 4, time: 'Dec 23 - 15:45', currency: 'EUR', impact: 'high', event: 'ECB Main Refinancing Rate', actual: '-', forecast: '3.25%', previous: '3.50%' },
+            { id: 5, time: 'Dec 24 - 10:00', currency: 'GBP', impact: 'medium', event: 'Claimant Count Change', actual: '22.1K', forecast: '18.5K', previous: '15.2K' },
+            { id: 6, time: 'Dec 24 - 22:00', currency: 'XAU', impact: 'high', event: 'FOMC Meeting Minutes', actual: '-', forecast: '-', previous: '-' },
+            { id: 7, time: 'Dec 25 - 03:50', currency: 'JPY', impact: 'low', event: 'Trade Balance', actual: '-0.25T', forecast: '-0.30T', previous: '-0.40T' }
+        ];
+
+        const defaultPosts = [
+            {
+                id: 1,
+                title: 'بەڕێوەبردنی مەترسی (Risk Management)',
+                content: 'هەرگیز لە 1% بۆ 2% ی سەرمایەکەت لە یەک ترەیددا مەخەرە مەترسییەوە. پاراستنی سەرمایە کلیلی مانەوەیە لە بازاڕی فۆڕێکسدا.',
+                date: '2026-12-22'
+            },
+            {
+                id: 2,
+                title: 'ئاگاداری هەواڵە بەرزەکان بە',
+                content: 'لە کاتی بڵاوبوونەوەی هەواڵە سوورەکان (High Impact) وەک CPI و NFP، بازاڕ جوڵەی خێرا دەکات و سپرێد بەرز دەبێتەوە.',
+                date: '2026-12-22'
+            }
+        ];
+
+        // Load from localStorage
+        let settings = JSON.parse(localStorage.getItem('amerfx_settings')) || defaultSettings;
+        let newsData = JSON.parse(localStorage.getItem('amerfx_news')) || defaultNews;
+        let customPosts = JSON.parse(localStorage.getItem('amerfx_posts')) || defaultPosts;
+        let activeFilterImpact = 'all';
+        let activeFilterCurrency = 'all';
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSocialCards();
+            renderCustomPosts();
+            renderNewsTable();
+            updateContactAndDiscord();
+        });
+
+        // Navigation Tabs
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById('section-' + tabName).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('tab-active', 'text-white');
+                btn.classList.add('text-amer-muted');
+            });
+            const activeBtn = document.getElementById('nav-' + tabName);
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active', 'text-white');
+                activeBtn.classList.remove('text-amer-muted');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Render Social Media Cards
+        function renderSocialCards() {
+            const socials = [
+                { name: 'ئینستاگرام', label: 'Instagram', icon: 'fa-brands fa-instagram', url: settings.instagram, color: 'hover:border-pink-500/50', iconColor: 'text-pink-500' },
+                { name: 'تیکتۆک', label: 'TikTok', icon: 'fa-brands fa-tiktok', url: settings.tiktok, color: 'hover:border-cyan-400/50', iconColor: 'text-white' },
+                { name: 'تێلێگرام', label: 'Telegram', icon: 'fa-brands fa-telegram', url: settings.telegram, color: 'hover:border-sky-400/50', iconColor: 'text-sky-400' },
+                { name: 'واتسئاپ', label: 'WhatsApp', icon: 'fa-brands fa-whatsapp', url: settings.whatsapp, color: 'hover:border-emerald-400/50', iconColor: 'text-emerald-400' }
+            ];
+
+            const grid = document.getElementById('social-cards-grid');
+            grid.innerHTML = socials.map(s => `
+                <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="group bg-amer-card border border-amer-border ${s.color} p-5 rounded-2xl transition-all duration-300 flex items-center justify-between hover:-translate-y-1">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-amer-surface border border-amer-border flex items-center justify-center text-2xl ${s.iconColor} group-hover:scale-110 transition-transform">
+                            <i class="${s.icon}"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white">${s.name}</h3>
+                            <p class="text-xs text-amer-muted">${s.label}</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-left text-amer-muted group-hover:text-amer-orange transition-colors"></i>
+                </a>
+            `).join('');
+        }
+
+        // Update Discord Link & Contact Email
+        function updateContactAndDiscord() {
+            document.getElementById('discord-join-link').href = settings.discord;
+            document.getElementById('display-contact-email').textContent = settings.email;
+            document.getElementById('mailto-contact-link').href = 'mailto:' + settings.email;
+        }
+
+        // Render Custom Posts
+        function renderCustomPosts() {
+            const grid = document.getElementById('custom-posts-grid');
+            if (customPosts.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 bg-amer-card border border-dashed border-amer-border rounded-2xl text-amer-muted text-sm">هیچ پۆستێک نییە. دوگمەی زیادکردن دابگرە بۆ زیادکردنی زانیاری نوێ.</div>`;
+                return;
+            }
+            grid.innerHTML = customPosts.map(p => `
+                <div class="bg-amer-card border border-amer-border rounded-2xl p-6 flex flex-col justify-between hover:border-amer-orange/50 transition-colors">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <h3 class="font-bold text-white text-lg">${p.title}</h3>
+                            <button onclick="deletePost(${p.id})" class="text-amer-muted hover:text-red-400 text-xs p-1" title="سڕینەوە">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                        <p class="text-sm text-amer-muted leading-relaxed whitespace-pre-line">${p.content}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-amer-border/60 flex items-center justify-between text-xs text-amer-muted">
+                        <span><i class="fa-regular fa-clock ml-1"></i>${p.date}</span>
+                        <span class="text-amer-orange font-medium">AmerFx</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render News Table (ForexFactory Style)
+        function renderNewsTable() {
+            const tbody = document.getElementById('news-table-body');
+            const filtered = newsData.filter(item => {
+                const matchImpact = activeFilterImpact === 'all' || item.impact === activeFilterImpact;
+                const matchCurr = activeFilterCurrency === 'all' || item.currency === activeFilterCurrency;
+                return matchImpact && matchCurr;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="text-center py-10 text-amer-muted">هیچ هەواڵێک لەم فلتەرەدا نەدۆزرایەوە.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => {
+                let impactBadge = '';
+                if (item.impact === 'high') {
+                    impactBadge = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-500/20 text-red-400 border border-red-500/30 text-xs font-medium" title="بەرز"><i class="fa-solid fa-folder text-[10px]"></i>High</span>`;
+                } else if (item.impact === 'medium') {
+                    impactBadge = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amer-orange/20 text-amer-orange border border-amer-orange/30 text-xs font-medium" title="مامناوەند"><i class="fa-solid fa-folder text-[10px]"></i>Med</span>`;
+                } else {
+                    impactBadge = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-yellow-400/20 text-yellow-400 border border-yellow-400/30 text-xs font-medium" title="نزم"><i class="fa-solid fa-folder text-[10px]"></i>Low</span>`;
+                }
+
+                return `
+                    <tr class="hover:bg-amer-surface/60 transition-colors">
+                        <td class="py-3.5 px-4 text-xs text-amer-muted font-mono whitespace-nowrap">${item.time}</td>
+                        <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">${item.currency}</td>
+                        <td class="py-3.5 px-4 text-center whitespace-nowrap">${impactBadge}</td>
+                        <td class="py-3.5 px-4 text-white font-medium min-w-[200px]">${item.event}</td>
+                        <td class="py-3.5 px-4 text-center font-mono text-xs ${item.actual !== '-' ? 'text-amer-orange font-bold' : 'text-amer-muted'}">${item.actual}</td>
+                        <td class="py-3.5 px-4 text-center font-mono text-xs text-amer-muted">${item.forecast}</td>
+                        <td class="py-3.5 px-4 text-center font-mono text-xs text-amer-muted">${item.previous}</td>
+                        <td class="py-3.5 px-4 text-center">
+                            <button onclick="deleteNews(${item.id})" class="text-amer-muted hover:text-red-400 transition-colors p-1" title="سڕینەوە">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function filterNews(type, val) {
+            if (type === 'impact') {
+                activeFilterImpact = val;
+                document.querySelectorAll('.impact-filter').forEach(btn => {
+                    if (btn.dataset.val === val) {
+                        btn.classList.add('bg-amer-orange', 'text-white');
+                        btn.classList.remove('bg-amer-surface', 'text-amer-muted');
+                    } else {
+                        btn.classList.remove('bg-amer-orange', 'text-white');
+                        btn.classList.add('bg-amer-surface', 'text-amer-muted');
+                    }
+                });
+            } else if (type === 'currency') {
+                activeFilterCurrency = val;
+            }
+            renderNewsTable();
+        }
+
+        // Modal Helpers
+        function openSettingsModal() {
+            document.getElementById('set-instagram').value = settings.instagram;
+            document.getElementById('set-tiktok').value = settings.tiktok;
+            document.getElementById('set-telegram').value = settings.telegram;
+            document.getElementById('set-whatsapp').value = settings.whatsapp;
+            document.getElementById('set-discord').value = settings.discord;
+            document.getElementById('set-email').value = settings.email;
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+
+        function openAddPostModal() {
+            document.getElementById('add-post-modal').classList.remove('hidden');
+        }
+
+        function openAddNewsModal() {
+            document.getElementById('add-news-modal').classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // Save Settings
+        function saveSettings(e) {
+            e.preventDefault();
+            settings = {
+                instagram: document.getElementById('set-instagram').value,
+                tiktok: document.getElementById('set-tiktok').value,
+                telegram: document.getElementById('set-telegram').value,
+                whatsapp: document.getElementById('set-whatsapp').value,
+                discord: document.getElementById('set-discord').value,
+                email: document.getElementById('set-email').value
+            };
+            localStorage.setItem('amerfx_settings', JSON.stringify(settings));
+            renderSocialCards();
+            updateContactAndDiscord();
+            closeModal('settings-modal');
+            showToast('لینکەکان و زانیارییەکان بە سەرکەوتوویی نوێکرانەوە');
+        }
+
+        // Add Custom Post
+        function addCustomPost(e) {
+            e.preventDefault();
+            const title = document.getElementById('post-title').value;
+            const content = document.getElementById('post-content').value;
+            const today = new Date().toISOString().split('T')[0];
+
+            customPosts.unshift({ id: Date.now(), title, content, date: today });
+            localStorage.setItem('amerfx_posts', JSON.stringify(customPosts));
+            renderCustomPosts();
+            e.target.reset();
+            closeModal('add-post-modal');
+            showToast('زانیارییە نوێیەکە زیادکرا');
+        }
+
+        function deletePost(id) {
+            customPosts = customPosts.filter(p => p.id !== id);
+            localStorage.setItem('amerfx_posts', JSON.stringify(customPosts));
+            renderCustomPosts();
+            showToast('پۆستەکە سڕدرایەوە');
+        }
+
+        // Add News Event
+        function addNewsEvent(e) {
+            e.preventDefault();
+            const newItem = {
+                id: Date.now(),
+                time: document.getElementById('news-time').value,
+                currency: document.getElementById('news-currency').value,
+                impact: document.getElementById('news-impact').value,
+                event: document.getElementById('news-event').value,
+                actual: document.getElementById('news-actual').value || '-',
+                forecast: document.getElementById('news-forecast').value || '-',
+                previous: document.getElementById('news-previous').value || '-'
+            };
+            newsData.unshift(newItem);
+            localStorage.setItem('amerfx_news', JSON.stringify(newsData));
+            renderNewsTable();
+            e.target.reset();
+            closeModal('add-news-modal');
+            showToast('هەواڵە نوێیەکە بۆ ڕۆژژمێرەکە زیادکرا');
+        }
+
+        function deleteNews(id) {
+            newsData = newsData.filter(n => n.id !== id);
+            localStorage.setItem('amerfx_news', JSON.stringify(newsData));
+            renderNewsTable();
+            showToast('هەواڵەکە سڕدرایەوە');
+        }
+
+        // Copy Email using execCommand (iframe friendly)
+        function copyEmail() {
+            const email = settings.email;
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('ئیمێڵەکە کۆپی کرا: ' + email);
+        }
+
+        // Contact Form Submit
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('پەیامەکەت بە سەرکەوتوویی نێردرا، سوپاس!');
+        }
+
+        // Toast Notification
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
